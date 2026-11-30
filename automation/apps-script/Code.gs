@@ -14,7 +14,8 @@
        is ticked, emails the parent "spot reserved" (double-send guarded)
    • dailyDigest (time-driven trigger, ~08:00) → reminds parents whose
        deposit proof hasn't arrived within 3 working days (once), and
-       sends the camp a pending-list digest
+       sends the camp a pending-list digest (Mondays only, or any day
+       a parent reminder went out)
    • setup() → run ONCE by hand: creates the sheet layout, the Drive
        folder and both triggers. Safe to re-run.
    ===================================================================== */
@@ -284,6 +285,10 @@ function dailyDigest() {
   }
 
   if (pending.length) {
+    // One stuck prijava must not email the camp every day for months:
+    // the pending-list digest goes out Mondays only, except on a day an
+    // automatic parent reminder was actually sent.
+    if (now.getDay() !== 1 && !reminded.length) return;
     var body = "Prijave koje čekaju avans (" + pending.length + "):\n\n" + pending.join("\n");
     if (reminded.length) body += "\n\nAutomatski podsjetnik poslat danas:\n" + reminded.join("\n");
     body += "\n\nTabela: " + SpreadsheetApp.getActive().getUrl();
