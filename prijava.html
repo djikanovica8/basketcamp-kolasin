@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#161210" />
 <title>Prijava — Basketball Camp Kolašin · Ljeto 2027</title>
-<meta name="description" content="Prijavite se na Basketball Camp Kolašin 2027 — dvije smjene, treninzi dva puta dnevno i planinski vazduh Bjelasice. Registration for Basketball Camp Kolašin 2027." />
+<meta name="description" content="Prijave za Basketball Camp Kolašin 2027 uskoro počinju — termin objavljujemo na sajtu i Instagramu. Registration for Basketball Camp Kolašin 2027 opens soon." />
 <link rel="icon" href="assets/logo/favicon.png" sizes="96x96" />
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
 <link rel="canonical" href="https://www.basketcamp.me/prijava.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Basketball Camp Kolašin" />
 <meta property="og:title" content="Prijava — Basketball Camp Kolašin · Ljeto 2027" />
-<meta property="og:description" content="Prijavite se na Basketball Camp Kolašin 2027 — dvije smjene, treninzi dva puta dnevno i planinski vazduh Bjelasice. Registration for Basketball Camp Kolašin 2027." />
+<meta property="og:description" content="Prijave za Basketball Camp Kolašin 2027 uskoro počinju — termin objavljujemo na sajtu i Instagramu. Registration for Basketball Camp Kolašin 2027 opens soon." />
 <meta property="og:url" content="https://www.basketcamp.me/prijava.html" />
 <meta property="og:image" content="https://www.basketcamp.me/assets/img/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Prijava — Basketball Camp Kolašin · Ljeto 2027" />
-<meta name="twitter:description" content="Prijavite se na Basketball Camp Kolašin 2027 — dvije smjene, treninzi dva puta dnevno i planinski vazduh Bjelasice. Registration for Basketball Camp Kolašin 2027." />
+<meta name="twitter:description" content="Prijave za Basketball Camp Kolašin 2027 uskoro počinju — termin objavljujemo na sajtu i Instagramu. Registration for Basketball Camp Kolašin 2027 opens soon." />
 <meta name="twitter:image" content="https://www.basketcamp.me/assets/img/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -131,7 +131,7 @@
       <span class="ln"><span data-i18n="pj.t1">Tvoje ljeto</span></span>
       <span class="ln"><span class="it flame" data-i18n="pj.t2">počinje ovdje.</span></span>
     </h1>
-    <p class="rv-hero__lead reveal-up" data-i18n="pj.lead">Prijava traje dva minuta. Nakon nje stižu instrukcije za uplatu — <b>avans od 150 € zvanično rezerviše mjesto</b>.</p>
+    <p class="rv-hero__lead reveal-up" data-i18n="pj.lead">Prijave za ljeto 2027. još nisu otvorene — <b>termin početka objavljujemo uskoro</b>, ovdje i na našem Instagramu.</p>
   </div>
 </section>
 
@@ -155,7 +155,22 @@
     </aside>
 
     <div class="rf__main">
-      <form class="rg__form rw reveal-up" id="regForm" novalidate>
+
+      <!-- registrations are CLOSED until the camp announces the 2027 opening.
+           To reopen: delete this card, remove `hidden` from #regForm below,
+           restore the "open" copy (see git history), and set REG_OPEN: true
+           in automation/apps-script/Code.gs (then redeploy the script). -->
+      <div class="rg__form rw__done reveal-up" id="rwClosed">
+        <span class="rw__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3 class="rw__doneT" data-i18n="pj.closed.t">Prijave još nisu otvorene</h3>
+        <p class="rw__doneP" data-i18n="pj.closed.p">Prijave za Basketball Camp Kolašin 2027 počinju uskoro. Termin početka objavljujemo ovdje i na našem Instagramu — a za sva pitanja smo vam već sada na raspolaganju.</p>
+        <div class="rw__doneBtns">
+          <a class="btn btn--orange" href="https://www.instagram.com/basketballcampkolasin" target="_blank" rel="noopener"><span data-i18n="pj.closed.ig">Zaprati nas na Instagramu</span><b>→</b></a>
+          <a class="btn btn--ghost" href="https://wa.me/38267032132" target="_blank" rel="noopener"><span data-i18n="pj.closed.wa">Piši nam na WhatsApp</span></a>
+        </div>
+      </div>
+
+      <form class="rg__form rw reveal-up" id="regForm" novalidate hidden>
 
         <div class="rf__sec"><i>01</i><span data-i18n="rw.st1">Igrač</span></div>
         <fieldset class="rw__pane is-on">
@@ -315,7 +330,10 @@
       "nav.camp":"Kamp","nav.program":"Program","nav.about":"O nama","nav.stay":"Smještaj","nav.promoteri":"Promoteri","nav.mvp":"MVP","nav.sessions":"Termini","nav.register":"Prijava","wa.tip":"Piši nam na WhatsApp",
       "crumb.home":"Kamp",
       "pj.kick":"Prijava 2027","pj.t1":"Tvoje ljeto","pj.t2":"počinje ovdje.",
-      "pj.lead":"Prijava traje dva minuta. Nakon nje stižu instrukcije za uplatu — <b>avans od 150 € zvanično rezerviše mjesto</b>.",
+      "pj.lead":"Prijave za ljeto 2027. još nisu otvorene — <b>termin početka objavljujemo uskoro</b>, ovdje i na našem Instagramu.",
+      "pj.closed.t":"Prijave još nisu otvorene",
+      "pj.closed.p":"Prijave za Basketball Camp Kolašin 2027 počinju uskoro. Termin početka objavljujemo ovdje i na našem Instagramu — a za sva pitanja smo vam već sada na raspolaganju.",
+      "pj.closed.ig":"Zaprati nas na Instagramu","pj.closed.wa":"Piši nam na WhatsApp",
       "pj.railT":"Kako ide dalje",
       "pj.st1.t":"Pošaljete prijavu","pj.st1.d":"Odmah stiže email sa brojem prijave i svim instrukcijama za uplatu.",
       "pj.st2.t":"Uplatite avans od 150 €","pj.st2.d":"U roku od 3 radna dana — ostatak se izmiruje prije početka kampa. Uplatnicu nam šaljete <a href=\"uplata.html\">jednim klikom</a>.",
@@ -340,7 +358,10 @@
       "nav.camp":"Camp","nav.program":"Program","nav.about":"About","nav.stay":"Stay","nav.promoteri":"Promoters","nav.mvp":"MVP","nav.sessions":"Sessions","nav.register":"Sign up","wa.tip":"Chat on WhatsApp",
       "crumb.home":"Camp",
       "pj.kick":"Registration 2027","pj.t1":"Your summer","pj.t2":"starts here.",
-      "pj.lead":"The form takes two minutes. Payment instructions follow right away — <b>a 150 € deposit officially reserves the spot</b>.",
+      "pj.lead":"Registration for summer 2027 hasn't opened yet — <b>we'll announce the opening date soon</b>, here and on our Instagram.",
+      "pj.closed.t":"Registration isn't open yet",
+      "pj.closed.p":"Registration for Basketball Camp Kolašin 2027 opens soon. We'll announce the starting date here and on our Instagram — and we're happy to answer any questions in the meantime.",
+      "pj.closed.ig":"Follow us on Instagram","pj.closed.wa":"Message us on WhatsApp",
       "pj.railT":"What happens next",
       "pj.st1.t":"Send the registration","pj.st1.d":"You instantly receive an email with your registration number and payment instructions.",
       "pj.st2.t":"Pay the 150 € deposit","pj.st2.d":"Within 3 working days — the rest is paid before camp starts. Send us the payment slip <a href=\"uplata.html\">in one click</a>.",
@@ -447,7 +468,7 @@
 
   /* ---------------- REGISTRATION FORM (one page, no steps) ---------------- */
   function form() {
-    var f = $("#regForm"); if (!f) return;
+    var f = $("#regForm"); if (!f || f.hidden) return; // registrations closed — form stays inert
     var submit = $("#rwSubmit"), done = $("#rwDone");
 
     var LX = {

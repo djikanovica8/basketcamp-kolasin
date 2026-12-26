@@ -27,6 +27,10 @@ var CFG = {
   SITE: "https://www.basketcamp.me",
   CAMP_EMAIL: "basketballcampkolasin@gmail.com",   // notifications go here
   FROM_NAME: "Basketball Camp Kolašin",
+  // Registrations are closed until the camp announces the 2027 opening.
+  // While false: new registrations are rejected and the camp gets no
+  // pending-avans digest emails. Flip to true when sign-ups reopen.
+  REG_OPEN: false,
   AVANS: 150,
   DEADLINE_WORKDAYS: 3,
   BANK: { name: "Hipotekarna banka AD Podgorica", acc: "520-20045-80", to: "Basket Kamp" },
@@ -68,7 +72,10 @@ function doGet() {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
-    if (d && d.action === "register") return register_(d);
+    if (d && d.action === "register") {
+      if (!CFG.REG_OPEN) return json_({ ok: false, error: "closed" });
+      return register_(d);
+    }
     if (d && d.action === "proof") return proof_(d);
     return json_({ ok: false, error: "unknown action" });
   } catch (err) {
@@ -255,6 +262,7 @@ function confirmRow_(sh, row) {
 
 // Installed by setup() as a daily time-driven trigger (around 08:00).
 function dailyDigest() {
+  if (!CFG.REG_OPEN) return; // no digest or parent reminders while sign-ups are closed
   var sh = sheet_();
   var last = sh.getLastRow();
   if (last < 2) return;
